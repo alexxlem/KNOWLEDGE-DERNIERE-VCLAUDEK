@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --ku-bg: #000000;
+    --ku-surface: #050505;
+    --ku-surface-elevated: #0a0a0a;
+    --ku-border: #262626;
+    --ku-border-subtle: #1f1f1f;
+    --ku-border-strong: #333333;
+    --ku-text: #f0f0f0;
+    --ku-text-muted: #666666;
+    --ku-accent: #e5e5e5;
+    --ku-accent-green: #4ade80;
+    --ku-danger: #f87171;
+    --ku-success: #4ade80;
+    --ku-warning: #eab308;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--ku-border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: var(--ku-text);
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: -0.01em;
+    overflow: hidden;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 1px solid #d4d4d4;
+    outline-offset: 1px;
+  }
+
+  .font-mono-data {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Minimal terminal scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}
+
+/* Dark cosmic frosted glass HUD surfaces */
+.ku-canvas-grid {
+  background-color: #020308;
+}
+
+/* Crisp panel micro-animation (opacity/transform only) */
+@keyframes kuPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animated synaptic flow along SVG correlation arcs */
+@keyframes kuFlowDash {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Subtle breathing nebula wash for deep-space backdrop */
+@keyframes kuNebulaBreath {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.04);
+  }
+}
+
+.ku-panel-in {
+  animation: kuPanelIn 160ms ease-out both;
+}
+
+.ku-flow-dash {
+  stroke-dasharray: 7 11;
+  animation: kuFlowDash 2.6s linear infinite;
+}
+
+.ku-nebula-breath {
+  animation: kuNebulaBreath 11s ease-in-out infinite;
+}
+
+.ku-hud-bar {
+  background-color: rgba(4, 6, 12, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.1);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.ku-hud-bar:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ku-glass-panel {
+  background-color: rgba(5, 7, 14, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.11);
+}
+
+.ku-btn-hover {
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.ku-scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.ku-scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Range inputs styled for translucent cosmic HUD */
+input[type='range'].ku-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 1px;
+  outline: none;
+}
+input[type='range'].ku-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 13px;
+  background: #f8fafc;
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  border-radius: 1px;
+  cursor: pointer;
+}
+input[type='range'].ku-range::-moz-range-thumb {
+  width: 9px;
+  height: 13px;
+  background: #f8fafc;
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  border-radius: 1px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ku-panel-in,
+  .ku-btn-hover,
+  .ku-flow-dash,
+  .ku-nebula-breath {
+    animation: none;
+    transition: none;
+  }
+}

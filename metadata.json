@@ -1,0 +1,8 @@
+{
+  "name": "Remix Knowledge Universe",
+  "description": "Graphe interactif et explorateur visuel connecté directement à votre espace de travail Notion via l\u0027API officielle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
